@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator & Strength Checker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-key"></i> Password Generator & Strength Checker</h1>
+            <p>Create strong, secure passwords and check the strength of existing ones. All processing happens locally in your browser.</p>
+        </header>
+
+        <main>
+            <section class="generator-section">
+                <h2>Generate Password</h2>
+                <div class="generator-form">
+                    <div class="form-group">
+                        <label for="length">Password Length:</label>
+                        <input type="range" id="length" min="8" max="32" value="16">
+                        <span id="lengthValue">16</span>
+                    </div>
+
+                    <div class="checkboxes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="uppercase" checked>
+                            <span class="checkmark"></span>
+                            Uppercase Letters (A-Z)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="lowercase" checked>
+                            <span class="checkmark"></span>
+                            Lowercase Letters (a-z)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="numbers" checked>
+                            <span class="checkmark"></span>
+                            Numbers (0-9)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="symbols" checked>
+                            <span class="checkmark"></span>
+                            Symbols (!@#$%^&*)
+                        </label>
+                    </div>
+
+                    <button id="generateBtn" class="btn primary">
+                        <i class="fas fa-random"></i> Generate Password
+                    </button>
+                </div>
+
+                <div class="result-section">
+                    <div class="result-display">
+                        <input type="text" id="passwordResult" readonly placeholder="Click 'Generate Password' to start">
+                        <button id="copyBtn" class="btn secondary">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div id="strengthIndicator" class="strength-indicator">
+                        <div class="strength-bar">
+                            <div class="strength-fill"></div>
+                        </div>
+                        <span class="strength-text">Password Strength: <span id="strengthText">None</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="checker-section">
+                <h2>Check Password Strength</h2>
+                <div class="checker-form">
+                    <input type="password" id="checkPassword" placeholder="Enter a password to check its strength">
+                    <button id="checkBtn" class="btn primary">
+                        <i class="fas fa-search"></i> Check Strength
+                    </button>
+                </div>
+                <div id="checkResult" class="check-result"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>100% Secure - No data leaves your browser</p>
+            <p>Developed by RAM Security</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
